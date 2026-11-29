@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!doctype html><html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="color-scheme" content="light"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>TET Network: when a machine works for someone else, both sides sign one record</title>
 <meta name="description" content="Open-source tools for one signed record of a robot's or an AI agent's job. Both sides sign what was agreed, the machine signs a log of what it did, and either side can check it later, offline. A prototype: not yet used at a real site.">
 <link rel="canonical" href="https://tetnet.org/">
@@ -1103,6 +1103,13 @@ dl.stt dt.st.ok{color:var(--ok)} dl.stt dt.st.wait{color:var(--wait)} dl.stt dt.
 .hs-rules{margin:0 0 26px;padding:18px 22px;border:1px solid var(--rule);border-radius:12px;max-width:68ch}
 .hs-rules b{font-size:17px} .hs-rules ol{margin:10px 0 0;padding-left:1.3em;font-size:17px;line-height:1.7}
 .hs-rules p{margin:10px 0 0;font-size:14.5px;color:var(--muted,inherit);line-height:1.5}
+
+/* v4.0 (11-29, the owner read the page on a phone): running text on a phone is 16px with more air between lines.
+   Only unclassed paragraphs and list items: labels, captions, the record sheet and the drawn scenes keep their sizes. */
+@media (max-width:640px){
+  main p:not([class]), main li:not([class]), main dd:not([class]){font-size:16px;line-height:1.75}
+  main li:not([class]) > p:not([class]){font-size:16px;line-height:1.75}
+}
 
 /* one font stack per script; the font itself is fetched only when that language is chosen */
 :root[lang="ko"]{--sans:'IBM Plex Sans','IBM Plex Sans KR',system-ui,-apple-system,sans-serif;--typed:'Courier Prime','IBM Plex Sans KR','Courier New',ui-monospace,monospace}
