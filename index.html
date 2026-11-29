@@ -1110,6 +1110,10 @@ dl.stt dt.st.ok{color:var(--ok)} dl.stt dt.st.wait{color:var(--wait)} dl.stt dt.
   main p:not([class]), main li:not([class]), main dd:not([class]){font-size:16px;line-height:1.75}
   main li:not([class]) > p:not([class]){font-size:16px;line-height:1.75}
 }
+/* on a phone the two actions sit right under the headline, above the scene: before, a reader had to scroll past the scene to find them */
+@media (max-width:640px){
+  .hero .acts{order:1;margin:14px 0 10px}
+}
 
 /* one font stack per script; the font itself is fetched only when that language is chosen */
 :root[lang="ko"]{--sans:'IBM Plex Sans','IBM Plex Sans KR',system-ui,-apple-system,sans-serif;--typed:'Courier Prime','IBM Plex Sans KR','Courier New',ui-monospace,monospace}
