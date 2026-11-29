@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en" data-title-k="w_near">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Robofo · TET</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Inter:wght@400;500;600&family=IBM+Plex+Sans+JP:wght@400;500;700&family=Courier+Prime&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tet.css">
+</head>
+<body class="page">
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html" data-k-aria="nav_home"><svg width="26" height="26" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect class="mk-b" x="1.4" y="1.4" width="29.2" height="29.2" rx="7" stroke-width="2.2"/><path class="mk-b" d="M8.5 11.2h15M16 11.2V22" stroke-width="2.4" stroke-linecap="round"/><circle class="mk-r" cx="16" cy="16" r="10.2" stroke-width="1.3" stroke-dasharray="2 3"/></svg>TET</a>
+  <a class="nav keep" href="choose.html" data-in hidden data-k="nav_where">Where to?</a>
+  <button class="tbtn" id="lang" type="button" aria-label="Language / 言語">日本語</button>
+  <span class="keychip" data-in hidden><span class="dot" aria-hidden="true"></span><span data-key></span></span>
+  <a class="btn primary small" href="signin.html" data-out data-k="nav_signin">Sign in</a>
+</div></header>
+<main><div class="wrap">
+<div class="gate" id="gate" hidden><h1 data-k="g_h">Sign in to open this</h1><p data-k="g_p">This place opens after you sign in with your TET key.</p><a class="btn primary" href="signin.html" data-k="nav_signin">Sign in</a></div>
+<div id="content" hidden>
+<div class="hrow"><h1 data-k="w_near">Robofo</h1><span class="st plan" data-k="s_plan_t">Planned</span></div><p class="lede" data-k="b2_d">A future platform for asking a nearby robot to do a job. A person will be able to ask, and so will a company that needs another company’s robots. TET only provides the place: it holds no API keys and nothing of value.</p><h2 data-k="pr_h">What we want to make possible (a vision)</h2><p class="body" data-k="pr_lab">Made-up examples, all planned</p><p class="grp" data-k="pg1">A person and a robot</p><ul class="plain"><li data-k="pr1">You ask a delivery robot: carry my order 600 metres, from the shop to my table.</li><li data-k="pr2">You ask a robot that is free nearby: bring this parcel to my door.</li></ul><p class="grp" data-k="pg2">A small firm and a robot firm</p><ul class="plain"><li data-k="pr3">A shop asks a cleaning firm’s robot: clean this floor tonight, after we close.</li><li data-k="pr4">A café asks a robot firm: restock that shelf before we open.</li></ul><p class="grp" data-k="pg3">A company and another company</p><ul class="plain"><li data-k="pr5">A factory asks a neighbour’s idle machine: make 200 brackets by Friday.</li><li data-k="pr6">A hotel asks a cleaning firm’s robots: clean the ballroom, for one night.</li><li data-k="pr7">The tenant next door asks a warehouse: lend us two of your robots this afternoon.</li></ul><p class="ex" data-k="pr_end">Each one is designed to end the same way. Both sides sign what was agreed. The door opens for that job only. The machine signs its log. Each side keeps the same copy.</p><h2 data-k="pc_now_h">Where it is today</h2><p class="body" data-k="pr_now">All of this is planned. What exists today is the signed record, the machine’s notebook and one-use permits in the simulations. A local prototype of the meeting place is being built and is not finished.</p><p class="body" data-k="pr_place">TET is only the place where the two sides meet, agree and both sign. It takes no part in the job itself, and nothing that changes hands between them passes through it.</p><p class="note"><a href="../index.html" target="_blank" rel="noopener" data-k="rb_see">The drawing of this is on the demo page.</a></p>
+</div>
+</div></main>
+<script src="tet-words.js"></script>
+<script src="tet.js"></script>
+<script>TET.onChange(function(l, s){ document.getElementById("gate").hidden = !!s; document.getElementById("content").hidden = !s; }); TET.apply();</script>
+</body>
+</html>

@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{color-scheme:light}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<title>TET Start Page</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Inter:wght@400;500;600&family=IBM+Plex+Sans+JP:wght@400;500;700&family=Courier+Prime&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tet.css">
+
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html" data-k-aria="nav_home">
+    <svg width="26" height="26" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect class="mk-b" x="1.4" y="1.4" width="29.2" height="29.2" rx="7" stroke-width="2.2"/><path class="mk-b" d="M8.5 11.2h15M16 11.2V22" stroke-width="2.4" stroke-linecap="round"/><circle class="mk-r" cx="16" cy="16" r="10.2" stroke-width="1.3" stroke-dasharray="2 3"/></svg>
+    TET</a>
+  <a class="nav" href="#roadmap" data-k="nav_road">Roadmap</a>
+  <a class="nav" href="../index.html" target="_blank" rel="noopener" data-k="nav_how">See it work</a>
+  <button class="tbtn" id="lang" type="button" aria-label="Language / 言語">日本語</button>
+  <a class="btn primary small" href="signin.html" data-out data-k="nav_signin">Sign in</a>
+  <a class="keychip" href="choose.html" data-in hidden><span class="dot" aria-hidden="true"></span><span data-key></span></a>
+</div></header>
+
+<main>
+<section class="hero"><div class="wrap">
+  <div>
+    <h1 data-k="w_h1" data-br>When a machine works for someone else, both sides sign one record.</h1>
+    <p class="lede" data-k="w_lede">Each side keeps the same copy and can check it on its own computer. Making a record or checking one needs no TET server, and your keys never leave your device.</p>
+    <div class="cta">
+      <a class="btn primary" href="signin.html" data-k="nav_signin">Sign in</a>
+      <a class="btn ghost" href="signin.html#new" data-k="w_cta_new">Create a key</a>
+      <a class="textlink" href="../index.html" target="_blank" rel="noopener" data-k="nav_how">See it work</a>
+    </div>
+  </div>
+  <figure>
+    <div class="paper"><svg id="scene" role="img" data-k-aria="w_fig" fill="none" xmlns="http://www.w3.org/2000/svg"></svg></div>
+    <figcaption data-k="w_fig">A drawing: two owners sign one record, and each keeps a copy.</figcaption>
+  </figure>
+</div></section>
+
+<section class="sec" id="roadmap"><div class="wrap">
+  <h2 data-k="nav_road">Roadmap</h2>
+  <p class="sub" data-k="w_road_sub">Three words, used the same way everywhere.</p>
+  <div class="sheet">
+    <div class="hd" aria-hidden="true">
+      <div data-k="col_what">What</div>
+      <div><span class="st now" data-k="s_repo_t">Works today</span></div>
+      <div><span class="st rev" data-k="col_rev">In review</span></div>
+      <div><span class="st plan" data-k="s_plan_t">Planned</span></div>
+    </div>
+
+    <div class="rw">
+      <h3 data-k="w_r1">The signed record</h3>
+      <div><span class="st now cl" data-k="s_repo_t">Works today</span><ul><li data-k="s_repo_1"></li><li data-k="s_repo_2"></li><li data-k="s_repo_3"></li></ul></div>
+      <div><span class="st rev cl" data-k="col_rev">In review</span><ul><li data-k="s_proto_1"></li></ul></div>
+      <div><span class="st plan cl" data-k="s_plan_t">Planned</span><ul><li data-k="w_anchor"></li></ul></div>
+    </div>
+    <div class="rw">
+      <h3 data-k="w_r2">Sign in and console</h3>
+      <div><span class="st now cl" data-k="s_repo_t">Works today</span><ul><li data-k="s_repo_4"></li></ul></div>
+      <div><span class="st rev cl" data-k="col_rev">In review</span><ul><li data-k="w_console"></li></ul></div>
+      <div><span class="st plan cl" data-k="s_plan_t">Planned</span><ul><li data-k="w_keycare"></li></ul></div>
+    </div>
+    <div class="rw">
+      <h3 data-k="b3_t">Agent ID</h3>
+      <div class="empty"><span class="st now cl" data-k="s_repo_t">Works today</span><span class="none" data-k="w_none">Nothing yet</span></div>
+      <div><span class="st rev cl" data-k="col_rev">In review</span><ul><li data-k="b3_rev"></li><li data-k="w_agent_sim"></li></ul></div>
+      <div><span class="st plan cl" data-k="s_plan_t">Planned</span><ul><li data-k="w_agent_rel"></li></ul></div>
+    </div>
+    <div class="rw">
+      <h3 data-k="w_near">Robofo</h3>
+      <div class="empty"><span class="st now cl" data-k="s_repo_t">Works today</span><span class="none" data-k="w_none">Nothing yet</span></div>
+      <div class="empty"><span class="st rev cl" data-k="col_rev">In review</span><span class="none" data-k="w_none">Nothing yet</span></div>
+      <div><span class="st plan cl" data-k="s_plan_t">Planned</span><ul><li data-k="w_robot_plan"></li></ul></div>
+    </div>
+    <div class="rw">
+      <h3 data-k="w_r5">Simulation</h3>
+      <div><span class="st now cl" data-k="s_repo_t">Works today</span><ul><li data-k="w_films"></li></ul></div>
+      <div><span class="st rev cl" data-k="col_rev">In review</span><ul><li data-k="s_proto_3"></li></ul></div>
+      <div class="empty"><span class="st plan cl" data-k="s_plan_t">Planned</span><span class="none" data-k="w_none">Nothing yet</span></div>
+    </div>
+  </div>
+  <p class="notyet"><b data-k="s_not_t">Not done yet</b><br><span data-k="w_notyet">a trial on a real robot, an outside security review, and anyone using it.</span></p>
+  <div class="research" id="research">
+    <div class="rh"><span class="st res" data-k="w_res_t">Research</span><h3 data-k="s_res_1">Signatures that can be made only once</h3></div>
+    <p class="rd" data-k="w_res_d"></p>
+    <p data-k="b4_m2"></p>
+  </div>
+</div></section>
+
+<section class="sec" id="doors"><div class="wrap">
+  <h2 data-k="w_doors_h" data-br>Sign in once, then choose where to go</h2>
+  <p class="sub" data-k="w_doors_sub"></p>
+  <ul class="doors">
+    <li><a href="console-company.html"><span class="dn" data-k="d1">Company console</span><span class="dd" data-k="d1_d"></span><span class="st rev" data-k="col_rev">In review</span></a></li>
+    <li><a href="console-personal.html"><span class="dn" data-k="d2">Personal console</span><span class="dd" data-k="d2_d"></span><span class="st plan" data-k="s_plan_t">Planned</span></a></li>
+    <li><a href="robots.html"><span class="dn" data-k="w_near">Robofo</span><span class="dd" data-k="d3_d"></span><span class="st plan" data-k="s_plan_t">Planned</span></a></li>
+    <li><a href="agent-id.html"><span class="dn" data-k="b3_t">Agent ID</span><span class="dd" data-k="d4_d"></span><span class="st rev" data-k="col_rev">In review</span></a></li>
+    <li><a href="key.html"><span class="dn" data-k="d5">Your key</span><span class="dd" data-k="d5_d"></span><span class="st plan" data-k="s_plan_t">Planned</span></a></li>
+  </ul>
+  <div class="after">
+    <a class="btn primary" href="signin.html" data-out data-k="nav_signin">Sign in</a>
+    <a class="btn primary" href="choose.html" data-in hidden data-k="nav_where">Where to?</a>
+    <a class="btn ghost" href="signin.html#new" data-out data-k="w_cta_new">Create a key</a>
+  </div>
+</div></section>
+
+<section class="sec" id="questions"><div class="wrap">
+  <h2 data-k="q_h2">Questions</h2>
+  <div class="qa">
+    <details><summary data-k="q2_q">Where is my data?</summary><p data-k="q2_a"></p></details>
+    <details><summary data-k="q4_q">Can it stop a robot?</summary><p data-k="q4_a"></p><p><span class="st plan" data-k="s_plan_t">Planned</span><span data-k="w_q4_plan"></span></p></details>
+    <details><summary data-k="q1_q">Is there a token?</summary><p data-k="q1_a"></p></details>
+    <details><summary data-k="q3_q">What if TET disappears?</summary><p data-k="q3_a"></p></details>
+  </div>
+</div></section>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <span class="pv" data-k="w_pv">preview · 設計中</span>
+  <span data-k="w_foot"></span>
+</div></footer>
+
+<script src="tet-words.js"></script>
+<script src="tet.js"></script>
+<script src="tet-scene.js"></script>
+<script>TETScene.mount(document.getElementById("scene"), { still: true });</script>
+</body>
+</html>

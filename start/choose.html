@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en" data-title-k="ch_title">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Where to? · TET</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Inter:wght@400;500;600&family=IBM+Plex+Sans+JP:wght@400;500;700&family=Courier+Prime&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tet.css">
+</head>
+<body class="page">
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html" data-k-aria="nav_home"><svg width="26" height="26" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect class="mk-b" x="1.4" y="1.4" width="29.2" height="29.2" rx="7" stroke-width="2.2"/><path class="mk-b" d="M8.5 11.2h15M16 11.2V22" stroke-width="2.4" stroke-linecap="round"/><circle class="mk-r" cx="16" cy="16" r="10.2" stroke-width="1.3" stroke-dasharray="2 3"/></svg>TET</a>
+  <a class="nav keep" href="choose.html" data-in hidden data-k="nav_where">Where to?</a>
+  <button class="tbtn" id="lang" type="button" aria-label="Language / 言語">日本語</button>
+  <span class="keychip" data-in hidden><span class="dot" aria-hidden="true"></span><span data-key></span></span>
+  <a class="btn primary small" href="signin.html" data-out data-k="nav_signin">Sign in</a>
+</div></header>
+<main><div class="wrap">
+<div class="gate" id="gate" hidden><h1 data-k="g_h">Sign in to open this</h1><p data-k="g_p">This place opens after you sign in with your TET key.</p><a class="btn primary" href="signin.html" data-k="nav_signin">Sign in</a></div>
+<div id="content" hidden>
+<h1 data-k="ch_h">Where do you want to go?</h1><p class="lede" data-k="ch_sub">You are signed in with key {id}. Each place opens at its own address.</p>
+<ul class="doors">
+<li><a href="console-company.html"><span class="dn" data-k="d1">Company console</span><span class="dd" data-k="d1_d">Your machines, your people’s keys and the record of each job.</span><span class="st rev" data-k="col_rev">In review</span></a></li>
+<li><a href="console-personal.html"><span class="dn" data-k="d2">Personal console</span><span class="dd" data-k="d2_d">Your own machines and what they did for you.</span><span class="st plan" data-k="s_plan_t">Planned</span></a></li>
+<li><a href="robots.html"><span class="dn" data-k="w_near">Robofo</span><span class="dd" data-k="d3_d">Ask a robot that is free nearby to do one job.</span><span class="st plan" data-k="s_plan_t">Planned</span></a></li>
+<li><a href="agent-id.html"><span class="dn" data-k="b3_t">Agent ID</span><span class="dd" data-k="d4_d">Give an AI agent its own key and a permit for what it may do.</span><span class="st rev" data-k="col_rev">In review</span></a></li>
+<li><a href="key.html"><span class="dn" data-k="d5">Your key</span><span class="dd" data-k="d5_d">Look after the key you sign in with.</span><span class="st plan" data-k="s_plan_t">Planned</span></a></li>
+</ul>
+<p class="note" data-k="w_doors_sub">Each place opens at its own address. In this preview, what stands behind each door is a mock-up or a description, and each page says which.</p><div class="after"><button class="btn ghost small" type="button" data-signout="home" data-k="nav_out">Sign out</button></div>
+</div>
+</div></main>
+<script src="tet-words.js"></script>
+<script src="tet.js"></script>
+<script>TET.onChange(function(l, s){ document.getElementById("gate").hidden = !!s; document.getElementById("content").hidden = !s; }); TET.apply();</script>
+</body>
+</html>

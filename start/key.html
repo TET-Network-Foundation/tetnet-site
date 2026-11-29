@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your key · TET</title>
+<style>
+:root{
+  --desk:#F0F2F5;--paper:#FFFFFF;--ink:#15181C;--muted:#56606E;--rule:#DADEE4;--rule-strong:#B8BFC9;
+  --accent:#1B3FA8;--on-accent:#FFFFFF;--ok:#1C7A44;--bad:#B3261E;--wait:#855800;--edit:#EEF2FB;
+  --sans:system-ui,-apple-system,"Segoe UI","Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --desk:#0D1013;--paper:#161A20;--ink:#E8EBF0;--muted:#A9B2BF;--rule:#2A3039;--rule-strong:#3D4652;
+  --accent:#9DB7FF;--on-accent:#0D1013;--ok:#62D391;--bad:#FF8E80;--wait:#EBBB5C;--edit:#1B2331;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --desk:#0D1013;--paper:#161A20;--ink:#E8EBF0;--muted:#A9B2BF;--rule:#2A3039;--rule-strong:#3D4652;
+  --accent:#9DB7FF;--on-accent:#0D1013;--ok:#62D391;--bad:#FF8E80;--wait:#EBBB5C;--edit:#1B2331;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--desk);color:var(--ink);font:16px/1.55 var(--sans);min-height:100vh;display:flex;flex-direction:column}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+button,select,input,summary{font:inherit;color:inherit}
+.top{display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid var(--rule);background:var(--paper)}
+.brand{font-weight:600;margin-right:auto}
+.chip{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:14px;min-height:44px;padding:0 10px;border:1px solid var(--rule);border-radius:8px;background:transparent;cursor:pointer}
+.chip[hidden]{display:none}
+.tbtn{min-height:44px;min-width:44px;padding:0 10px;border:1px solid var(--rule);border-radius:8px;background:transparent;cursor:pointer}
+.wrap{flex:1;width:100%;max-width:1040px;margin:0 auto;padding:16px 12px 8px;display:grid;gap:16px}
+.steps{list-style:none;margin:0;padding:0;display:flex;gap:6px}
+.steps li{flex:1;height:6px;border-radius:3px;background:var(--rule)}
+.steps li.on{background:var(--accent)}
+.steps li span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.steps-long{display:none}
+.card{background:var(--paper);border:1px solid var(--rule);border-radius:12px;padding:20px 16px}
+.kicker{color:var(--muted);font-size:14px;margin:0 0 4px}
+h1{font-size:24px;line-height:1.3;margin:0 0 8px}
+p{margin:0 0 12px}
+.primary{display:block;width:100%;min-height:48px;padding:0 18px;border:0;border-radius:10px;background:var(--accent);color:var(--on-accent);font-weight:600;cursor:pointer;margin:16px 0 8px}
+.secondary{min-height:44px;padding:0 14px;border:1px solid var(--rule-strong);border-radius:10px;background:transparent;cursor:pointer}
+.link{min-height:44px;padding:0 4px;border:0;background:transparent;color:var(--accent);text-decoration:underline;cursor:pointer}
+.quiet{color:var(--muted);font-size:14px;margin-top:16px;border-top:1px solid var(--rule);padding-top:10px}
+.quiet details summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--accent);list-style:none}
+.quiet details summary::-webkit-details-marker{display:none}
+.quiet details summary::before{content:"›";display:inline-block;width:1em;transition:transform .15s}
+.quiet details[open] summary::before{transform:rotate(90deg)}
+.quiet .seal{display:inline-block;width:10px;height:10px;border-radius:2px;background:currentColor;opacity:.6;margin-right:6px;vertical-align:0}
+.mono{font-family:var(--mono)}
+.idline{display:flex;align-items:center;gap:12px;padding:12px;border-radius:10px;background:var(--edit);margin:12px 0}
+.idline .mono{font-size:20px;letter-spacing:.04em}
+label{display:block;font-weight:600;margin:12px 0 4px}
+input[type=text],select{width:100%;min-height:48px;padding:0 12px;border:1px solid var(--rule-strong);border-radius:10px;background:var(--paper)}
+input.code{font-family:var(--mono);font-size:22px;letter-spacing:.3em;text-transform:uppercase}
+.device{border:2px dashed var(--rule-strong);border-radius:12px;padding:12px;text-align:center;margin:8px 0}
+.device .mono{font-size:28px;letter-spacing:.25em}
+.fail{border-left:4px solid var(--bad);background:var(--edit);padding:10px 12px;border-radius:8px;margin:12px 0}
+.fail p{margin:0 0 8px}
+.okbox{border-left:4px solid var(--ok);background:var(--edit);padding:10px 12px;border-radius:8px;margin:12px 0}
+.waitbox{border-left:4px solid var(--wait);background:var(--edit);padding:10px 12px;border-radius:8px;margin:12px 0}
+ol.log{font-family:var(--mono);font-size:13px;line-height:1.6;background:var(--desk);border-radius:8px;padding:8px 12px;margin:8px 0;max-height:180px;overflow:auto;list-style:none}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tag{display:inline-block;font-size:12px;border:1px solid var(--wait);color:var(--wait);border-radius:999px;padding:0 8px;margin-left:6px}
+.warn{font-size:14px;color:var(--ink);background:var(--edit);border-radius:8px;padding:8px 10px;margin:8px 0 0}
+.foot{text-align:center;color:var(--muted);font-size:13px;padding:8px 12px 16px}
+[hidden]{display:none!important}
+.card:has(.fail) .primary,.card:has(.fail) .okbox{display:none}
+@media (min-width:900px){
+  .wrap{grid-template-columns:240px 1fr;align-items:start;padding-top:28px}
+  .steps{display:none}
+  .steps-long{display:block;list-style:none;margin:0;padding:0}
+  .steps-long li{min-height:44px;display:flex;align-items:center;gap:10px;color:var(--muted);padding:0 8px;border-radius:8px}
+  .steps-long li b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;border:1px solid var(--rule-strong);font-weight:500;font-size:13px}
+  .steps-long li.on{color:var(--ink);background:var(--paper);font-weight:600}
+  .steps-long li.on b{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+  .steps-long li.done b{border-color:var(--ok);color:var(--ok)}
+  .card{padding:32px 36px;max-width:620px}
+  .primary{width:auto;display:inline-block}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.keys{list-style:none;margin:8px 0;padding:0;display:grid;gap:8px}
+.keys li{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--rule);border-radius:10px}
+.keys li.off{opacity:.55;text-decoration:line-through}
+.keys li .who{font-weight:600}
+.keys li .meta{color:var(--muted);font-size:14px}
+.pick{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:8px 12px;margin:0 0 8px;border:1px solid var(--rule-strong);border-radius:10px;background:transparent;cursor:pointer;text-align:left}
+.pick[aria-pressed="true"]{border:2px solid var(--accent);background:var(--edit)}
+.match{font-family:var(--mono);font-size:28px;letter-spacing:.3em;text-align:center;padding:8px;border:2px dashed var(--rule-strong);border-radius:12px;margin:8px 0}
+ul.plain{margin:4px 0 12px;padding-left:20px}
+
+.tgate{max-width:520px;margin:32px auto;padding:22px;background:var(--paper);border:1px solid var(--rule);border-radius:12px}
+.tgate h1{margin:0 0 6px}
+.tgate p{color:var(--muted)}
+a.primary{display:flex;align-items:center;justify-content:center;text-decoration:none}
+a.tbtn,a.brand{display:inline-flex;align-items:center;text-decoration:none;color:inherit;min-height:44px}
+.top{flex-wrap:wrap}
+#backlink,.chip{white-space:nowrap}
+@media (max-width:480px){a.brand{display:none}#backlink{margin-right:auto}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="tbtn" id="backlink" href="choose.html" data-k="mk_back">Where to?</a>
+  <a class="brand" href="index.html" style="margin-left:6px">TET</a>
+  <span class="kicker" style="margin:0" data-t="mocktag"></span>
+  <button class="tbtn" id="lang" aria-label="Language">日本語</button>
+  <button class="tbtn" id="theme" aria-label="Light or dark">◐</button>
+</header>
+<div class="tgate" id="tgate" hidden><h1 data-k="g_h">Sign in to open this</h1><p data-k="g_p">This place opens after you sign in with your TET key.</p><a class="primary" href="signin.html" data-k="nav_signin">Sign in</a></div>
+<main class="wrap"><p class="picnote" style="margin:0 0 14px;padding:10px 12px;border:1px dashed currentColor;border-radius:8px;font-size:14px;line-height:1.5"><span data-k="mk_pic">A picture of the flow, not the console itself. This page keeps no key, signs nothing and checks nothing. Sentences about a key that stays on your computer describe the real console, which is in review.</span></p>
+  <nav aria-label="Where you are"><ol class="steps-long" id="side"></ol></nav>
+  <section class="card" id="card" aria-live="polite"></section>
+</main>
+<p class="foot" data-t="foot"></p>
+<script src="tet-words.js"></script>
+<script src="tet.js"></script>
+<script>
+const T = {en:{
+ mocktag:"Mock-up · key care (planned)",
+ foot:"Mock-up only. No key is made, read, moved or stored by this page. Nothing here is connected.",
+ side:["Our keys","Add a second key","Take a key off the list"],
+ details:"Details", back:"Back", wrong:"Show what can go wrong", home:"Back to Our keys", planned:"planned",
+ k1h:"Our keys", k1mine:"Planned: you will see here every key allowed under your name, also one an admin allowed. If you did not make it, take it off.", k1prac:"Practice: nothing on this list has changed.", k1p:"Each person can have a key on each of their devices.",
+ k1q:"Your keys stay on your devices. This list holds only the keys' ids.",
+ k1d:"Planned: the list is a file kept by the firm's own console, not on any TET server. It holds only ids, no secret, so it is kept on two of your computers and a stick; at least two people can change it, and every change is logged. Today one sign-in account holds one key and nothing can take a key off; that is what these two steps would add. Full ids: shown here under each key once built.",
+ add:"Add a second key", off:"Take a key off the list", lost:"I lost a laptop",
+ allowed:"allowed {d}", takenoff:"taken off today (practice)",
+ people:[["Aoi","Aoi's laptop","3 Nov","a1f0 22c9"],["Daichi","Daichi's laptop","12 Nov","5be3 0d71"]],
+ lostnow:"Today the tools cannot take a key off. Call each customer who has your key's id, and make a new key. The steps below are planned.",
+ lostp:"Once built: do this today: take the laptop's key off the list. Until then, the key on that laptop still works wherever it is accepted.",
+ lostp2:"You do not need the lost key for this: use your other device, or ask the second person who can change the list.",
+ lostp3:"Then make a new key on your new laptop and have it allowed. If nobody else can change the list, the planned steps cannot help either: call each customer.",
+ lostgo:"Take the laptop's key off the list",
+ k2h:"Make a key for this device", k2p:"The key is made here and stays here. Nobody else, and not TET, gets a copy.",
+ k2pre:"Practice: making a key for a second device is planned and not connected yet. Nothing is made.",
+ k2b:"Make a key for this device", k2ok:"Practice: the new key would now wait on the list. Compare this match code on your other device.",
+ matchl:"Match code:", next:"Next",
+ k2q:"One device, one key. If this device is lost, you take off only its key.",
+ k2d:"Planned: the key would be written to a file on this device that only your user account can read, as the console prototype does for the starting key. The match code is drawn from the new key's public id; it is not secret.",
+ k2f:[["This device already holds a key for you.","Use that key"],["The key could not be written on this device.","Try again"]],
+ k3h:"A new key wants to join", k3p:"Does the other device show the same match code? Only then press Allow.",
+ k3pre:"Practice: allowing a key on the list is planned and not connected yet. Nothing changes.",
+ k3dev:"Aoi's tablet", k3b:"Allow", k3no:"Not the same",
+ k3ok:"Practice: Aoi's tablet would now be on the list.",
+ k3notsame:"Practice: nothing changed. Once built: do not allow it; the request is removed; make the key again on the device you hold.",
+ k3q:"Allow only a key you made yourself, on a device you hold.",
+ k3d:"Planned: allowing adds the new key's id to the firm's list under your name, with the device name and today's date. Nothing is sent to TET.",
+ k3f:[["The match code is not the same.","Do not allow"],["The request is older than 10 minutes.","Make it again"]],
+ k4h:"Try the new key once", k4p:"Sign in once with the new key, so you know it works before you need it.",
+ k4pre:"Practice: the trial sign-in is planned and not connected yet. Nothing is checked.",
+ k4b:"Try the new key", k4ok:"Practice: this is where you would see \"The new key works here.\"",
+ k4q:"You now have two keys. If one device is lost, the other still works.",
+ k4d:"Planned: the trial is a normal sign-in with the new key against your own console, which must find the id on the list.",
+ k4f:[["This key is not on our list yet. Allow it on your other device.","Go back"],["The sign-in did not finish.","Try again"]],
+ k5h:"Take a key off the list", k5p:"Pick the key of a lost device or of a person who has left.",
+ k5q:"Taking a key off stops new sign-ins. It undoes nothing.",
+ k5d:"Planned: the key's id stays in the list, marked as taken off with the date, so old records still show which key signed them.",
+ k5f:[["Pick a key to take off.","Pick a key"],["This is the only key that can change the list. Add a second person who can change it, then take this one off.","Back"]],
+ k6h:"Before you take it off", k6does:"What this does", k6not:"What this does not do",
+ k6a:"Our console and our own sign-ins stop accepting this key for new sign-ins.",
+ k6b:"Anything already signed with it stays signed.",
+ k6c:"Customers and other places that keep their own copy of this key's id still accept it until they take it off too. A copy of the key can still sign new records there.",
+ k6d:"If the key may have been copied, we cannot tell apart what was signed with it by its owner and by someone with the copy. Make a new key and tell each place to stop accepting the old one.",
+ k6pre:"Practice: taking a key off is planned and not connected yet. Nothing changes.",
+ k6b1:"Take it off", k6keep:"Keep it", k6ask:"Take this key off the list: {k}?", k6yes:"Yes, take it off",
+ k6q:"You will be asked twice.",
+ k6dd:"Planned: the console would refuse any sign-in with this key from now on. The person's other keys keep working.",
+ k6f:[["The list could not be saved.","Try again"],["You are not allowed to change the list.","Ask a colleague"]],
+ k7h:"Practice only: the key is still on the list", k7p:"In this mock-up nothing changed. Today: call each place that has the key's id. Once built, this screen would list the places that were given this key's id, so you can tell them too:",
+ k7places:["Harbour Office (customer)","Bay 3 robot hand-overs"],
+ k7q:"Tell each place. Until they act, they may still accept the key.",
+ k7d:"Planned: the console lists only places it gave the id to. Places that got the id another way are not on this list.",
+ k7f:[["One place could not be listed.","Show details"]]
+},ja:{
+ mocktag:"見本・鍵の手入れ(設計中)",
+ foot:"見本です。このページは鍵を作らず、読まず、動かさず、保存もしません。何もつながっていません。",
+ side:["会社の鍵","2つ目の鍵を追加","鍵をリストから外す"],
+ details:"くわしく", back:"戻る", wrong:"うまくいかない場合を見る", home:"会社の鍵へ戻る", planned:"設計中",
+ k1h:"会社の鍵", k1mine:"設計中: あなたの名前で許可された鍵は、管理者が許可したものも含めてすべてここに出ます。自分で作っていない鍵があれば外してください。", k1prac:"練習: このリストは何も変わっていません。", k1p:"一人ひとり、使う端末ごとに鍵を持てます。",
+ k1q:"鍵はそれぞれの端末にあります。このリストにあるのは鍵の番号だけです。",
+ k1d:"設計中: リストは会社のコンソールが持つファイルで、TETのサーバーには置きません。中身は番号だけで秘密はないので、社内のパソコン2台とUSBメモリに置きます。リストを変えられるのは2人以上で、変更はすべて記録されます。今は1つのアカウントに鍵は1つだけで、鍵を外す方法もありません。この2つの手順はそれを足すものです。完全な番号は、できあがったら各鍵の下に表示します。",
+ add:"2つ目の鍵を追加", off:"鍵をリストから外す", lost:"ノートパソコンをなくした",
+ allowed:"{d}に許可", takenoff:"今日外しました(練習)",
+ people:[["Aoi","Aoiのノートパソコン","11月3日","a1f0 22c9"],["Daichi","Daichiのノートパソコン","11月12日","5be3 0d71"]],
+ lostnow:"今は道具で鍵を外せません。あなたの鍵の番号を持っているお客さまそれぞれに電話し、新しい鍵を作ってください。下の手順は設計中です。",
+ lostp:"できあがると: 今日のうちに、そのノートパソコンの鍵をリストから外してください。外すまでは、その鍵は受け入れている所で使えます。",
+ lostp2:"なくした鍵は要りません。ほかの端末を使うか、リストを変えられるもう一人に頼んでください。",
+ lostp3:"そのあと新しいノートパソコンで新しい鍵を作り、許可してもらいます。リストを変えられる人がほかにいなければ、設計中の手順でも助けられません。お客さまそれぞれに電話してください。",
+ lostgo:"ノートパソコンの鍵をリストから外す",
+ k2h:"この端末の鍵を作る", k2p:"鍵はこの端末で作られ、この端末に残ります。ほかの人にもTETにも、写しは渡りません。",
+ k2pre:"練習: 2台目の端末の鍵作りは設計中で、まだつながっていません。何も作られません。",
+ k2b:"この端末の鍵を作る", k2ok:"練習: 新しい鍵はリストで許可を待つ状態になります。もう一方の端末でこの照合コードを比べてください。",
+ matchl:"照合コード:", next:"次へ",
+ k2q:"1台に1つの鍵。この端末をなくしたら、この鍵だけを外します。",
+ k2d:"設計中: 鍵はこの端末の、あなたのユーザーだけが読めるファイルに書かれます(試作のコンソールが最初の鍵でしているのと同じ)。照合コードは新しい鍵の公開された番号から作るもので、秘密ではありません。",
+ k2f:[["この端末にはすでにあなたの鍵があります。","その鍵を使う"],["この端末に鍵を書けませんでした。","もう一度"]],
+ k3h:"新しい鍵の追加の依頼", k3p:"もう一方の端末に同じ照合コードが出ていますか。同じときだけ「許可」を押してください。",
+ k3pre:"練習: 鍵をリストで許可する手順は設計中で、まだつながっていません。何も変わりません。",
+ k3dev:"Aoiのタブレット", k3b:"許可", k3no:"同じではない",
+ k3ok:"練習: Aoiのタブレットがリストに入ります。",
+ k3notsame:"練習: 何も変わっていません。できあがると: 許可しないでください。依頼は消されます。手元の端末で鍵を作り直してください。",
+ k3q:"自分の手元の端末で自分が作った鍵だけを許可してください。",
+ k3d:"設計中: 許可すると、新しい鍵の番号が端末名と今日の日付とともに、会社のリストのあなたの名前の下に入ります。TETには何も送りません。",
+ k3f:[["照合コードが同じではありません。","許可しない"],["依頼から10分以上たちました。","作り直す"]],
+ k4h:"新しい鍵を一度ためす", k4p:"必要になる前に、新しい鍵で一度サインインして使えることを確かめます。",
+ k4pre:"練習: ためしのサインインは設計中で、まだつながっていません。何も確かめません。",
+ k4b:"新しい鍵をためす", k4ok:"練習: ここに「新しい鍵はここで使えます。」と出ます。",
+ k4q:"鍵が2つになりました。1台をなくしても、もう1台は使えます。",
+ k4d:"設計中: ためしは、新しい鍵での自分のコンソールへの普通のサインインです。リストにその番号がなければ通りません。",
+ k4f:[["この鍵はまだリストにありません。もう一方の端末で許可してください。","戻る"],["サインインが終わりませんでした。","もう一度"]],
+ k5h:"鍵をリストから外す", k5p:"なくした端末の鍵、または辞めた人の鍵を選んでください。",
+ k5q:"鍵を外すと新しいサインインが止まります。すでにしたことは何も取り消しません。",
+ k5d:"設計中: 鍵の番号はリストに残り、外した日付がつきます。古い記録がどの鍵で署名されたかは、そのまま分かります。",
+ k5f:[["外す鍵を選んでください。","鍵を選ぶ"],["リストを変えられる鍵はこれだけです。リストを変えられるもう一人を先に加えてから、この鍵を外してください。","戻る"]],
+ k6h:"外す前に", k6does:"これでできること", k6not:"これではできないこと",
+ k6a:"私たちのコンソールと自社のサインインは、この鍵での新しいサインインを受け付けなくなります。",
+ k6b:"すでにこの鍵で署名したものは、署名されたまま残ります。",
+ k6c:"この鍵の番号を自分で持っているお客さまなどでは、そこで外すまで受け付けられます。鍵の写しで、そこで新しい記録に署名することもできます。",
+ k6d:"鍵が写された恐れがあるときは、その鍵で署名されたものが持ち主のものか写しを持つ人のものかは、見分けられません。新しい鍵を作り、古い鍵を受け付けないよう各所に伝えてください。",
+ k6pre:"練習: 鍵を外す手順は設計中で、まだつながっていません。何も変わりません。",
+ k6b1:"外す", k6keep:"外さない", k6ask:"この鍵をリストから外しますか: {k}", k6yes:"はい、外します",
+ k6q:"2回たずねます。",
+ k6dd:"設計中: コンソールはこれからこの鍵でのサインインを断ります。その人のほかの鍵は使えるままです。",
+ k6f:[["リストを保存できませんでした。","もう一度"],["あなたはリストを変えられません。","同僚に頼む"]],
+ k7h:"練習のみ: 鍵はリストに残っています", k7p:"この見本では何も変わっていません。今は、鍵の番号を持っている所それぞれに電話してください。できあがると、この鍵の番号を渡した所がここに出るので、そこにも伝えてください:",
+ k7places:["Harbour Office(お客さま)","Bay 3 ロボットの引き渡し"],
+ k7q:"それぞれに伝えてください。相手が外すまで、その鍵は受け入れられることがあります。",
+ k7d:"設計中: コンソールが出すのは、自分が番号を渡した所だけです。ほかの方法で番号を得た所はここに出ません。",
+ k7f:[["1か所を表示できませんでした。","くわしく見る"]]
+}};
+const S={lang:"en", view:"k1", sub:0, pick:-1, ask:false, fail:-1, offd:[], practiced:false};
+const $=s=>document.querySelector(s);
+const t=(k,v={})=>{let x=T[S.lang][k]; return typeof x==="string"?x.replace(/\{(\w+)\}/g,(_,n)=>v[n]??""):x;};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function mark(id,size=28){
+  let h=2166136261; for(const c of id){h^=c.charCodeAt(0); h=Math.imul(h,16777619)>>>0;}
+  const hue=h%360; let cells="";
+  for(let y=0;y<5;y++) for(let x=0;x<3;x++){ if((h>>((y*3+x)%31))&1){ cells+=`<rect x="${x}" y="${y}" width="1" height="1"/>`; if(x<2) cells+=`<rect x="${4-x}" y="${y}" width="1" height="1"/>`; } }
+  return `<svg width="${size}" height="${size}" viewBox="-0.5 -0.5 6 6" aria-hidden="true" style="border-radius:4px;background:var(--edit)"><g fill="hsl(${hue} 55% 48%)">${cells}</g></svg>`;
+}
+function quiet(q,d){return `<div class="quiet"><span class="seal" aria-hidden="true"></span>${esc(q)}<details><summary>${esc(t("details"))}</summary><p>${esc(d)}</p></details></div>`;}
+function failBox(list){ if(S.fail<0) return ""; const [m,a]=list[S.fail%list.length];
+  return `<div class="fail" role="alert"><p>${esc(m)}</p><button class="secondary" data-a="clearfail">${esc(a)}</button></div>`; }
+function foot(list){ return `<div class="row" style="margin-top:8px"><button class="secondary" data-a="home">${esc(t("home"))}</button>${list?`<button class="link" data-a="wrong">${esc(t("wrong"))}</button>`:""}</div>`; }
+const tag=()=>`<span class="tag">${esc(t("planned"))}</span>`;
+const MATCH="K7Q4 M2XD", TAB="9d2e 47b0";
+
+function render(){
+  document.documentElement.lang=S.lang;
+  document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t(e.dataset.t));
+  $("#lang").textContent=S.lang==="en"?"日本語":"English";
+  const cur={k1:0,lost:0,k2:1,k3:1,k4:1,k5:2,k6:2,k7:2}[S.view];
+  $("#side").innerHTML=t("side").map((s,i)=>`<li class="${i===cur?"on":""}" ${i===cur?'aria-current="page"':""}><b>${i+1}</b>${esc(s)}</li>`).join("");
+  const P=t("people"); let h="";
+  if(S.view==="k1"){
+    h=`<h1>${esc(t("k1h"))}</h1><p>${esc(t("k1p"))}</p><p class="kicker">${esc(t("k1mine"))}</p><ul class="keys">`+P.map((p,i)=>`<li class="${S.offd.includes(i)?"off":""}">${mark(p[3],36)}<span><span class="who">${esc(p[1])}</span><br><span class="meta">${esc(S.offd.includes(i)?t("takenoff"):t("allowed",{d:p[2]}))}</span></span></li>`).join("")+`</ul>
+    ${S.practiced?`<div class="waitbox">${esc(t("k1prac"))}</div>`:""}
+    <button class="primary" data-a="go" data-v="k2">${esc(t("add"))} ${tag()}</button>
+    <div class="row"><button class="secondary" data-a="go" data-v="k5">${esc(t("off"))} ${tag()}</button><button class="secondary" data-a="go" data-v="lost">${esc(t("lost"))}</button></div>`
+    + quiet(t("k1q"),t("k1d"));
+  } else if(S.view==="lost"){
+    h=`<h1>${esc(t("lost"))}</h1><div class="warn" role="note">${esc(t("lostnow"))}</div><p>${esc(t("lostp"))}</p><p>${esc(t("lostp2"))}</p><p>${esc(t("lostp3"))}</p><button class="primary" data-a="go" data-v="k5">${esc(t("lostgo"))} ${tag()}</button>`+foot()+quiet(t("k5q"),t("k5d"));
+  } else if(S.view==="k2"){
+    h=`<p class="kicker">${esc(t("add"))} · 1/3</p><h1>${esc(t("k2h"))}</h1><p>${esc(t("k2p"))}</p>`;
+    if(!S.sub) h+=`<div class="waitbox">${esc(t("k2pre"))}</div><button class="primary" data-a="k2make">${esc(t("k2b"))} ${tag()}</button>`;
+    else h+=`<div class="waitbox">${esc(t("k2ok"))}</div><p style="margin:0">${esc(t("matchl"))}</p><div class="match">${MATCH}</div><button class="primary" data-a="go" data-v="k3">${esc(t("next"))}</button>`;
+    h+=failBox(t("k2f"))+foot(1)+quiet(t("k2q"),t("k2d"));
+  } else if(S.view==="k3"){
+    h=`<p class="kicker">${esc(t("add"))} · 2/3</p><h1>${esc(t("k3h"))}</h1><p>${esc(t("k3p"))}</p>`;
+    if(S.sub===0) h+=`<div class="idline">${mark(TAB,44)}<span>${esc(t("k3dev"))}</span></div><p style="margin:0">${esc(t("matchl"))}</p><div class="match">${MATCH}</div><div class="waitbox">${esc(t("k3pre"))}</div>
+      <button class="primary" data-a="k3allow">${esc(t("k3b"))} ${tag()}</button><button class="secondary" data-a="k3no">${esc(t("k3no"))}</button>`;
+    else if(S.sub===1) h+=`<div class="waitbox">${esc(t("k3ok"))}</div><button class="primary" data-a="go" data-v="k4">${esc(t("next"))}</button>`;
+    else h+=`<div class="fail" role="alert"><p>${esc(t("k3notsame"))}</p></div>`;
+    h+=failBox(t("k3f"))+foot(1)+quiet(t("k3q"),t("k3d"));
+  } else if(S.view==="k4"){
+    h=`<p class="kicker">${esc(t("add"))} · 3/3</p><h1>${esc(t("k4h"))}</h1><p>${esc(t("k4p"))}</p>`;
+    h+= !S.sub ? `<div class="waitbox">${esc(t("k4pre"))}</div><button class="primary" data-a="k4try">${esc(t("k4b"))} ${tag()}</button>`
+               : `<div class="waitbox">${esc(t("k4ok"))}</div>`;
+    h+=failBox(t("k4f"))+foot(1)+quiet(t("k4q"),t("k4d"));
+  } else if(S.view==="k5"){
+    h=`<p class="kicker">${esc(t("off"))} · 1/2</p><h1>${esc(t("k5h"))}</h1><p>${esc(t("k5p"))}</p>`+P.map((p,i)=>S.offd.includes(i)?"":`<button class="pick" data-a="pick" data-v="${i}" aria-pressed="${S.pick===i}">${mark(p[3],36)}<span><b>${esc(p[1])}</b><br><span class="kicker">${esc(t("allowed",{d:p[2]}))}</span></span></button>`).join("")
+      +`<button class="primary" data-a="k5next">${esc(t("next"))}</button>`+failBox(t("k5f"))+foot(1)+quiet(t("k5q"),t("k5d"));
+  } else if(S.view==="k6"){
+    const k=P[S.pick][1];
+    h=`<p class="kicker">${esc(t("off"))} · 2/2</p><h1>${esc(t("k6h"))}</h1><div class="idline">${mark(P[S.pick][3],44)}<span>${esc(k)}</span></div>
+    <p><b>${esc(t("k6does"))}</b></p><ul class="plain"><li>${esc(t("k6a"))}</li></ul>
+    <p><b>${esc(t("k6not"))}</b></p><ul class="plain"><li>${esc(t("k6b"))}</li><li>${esc(t("k6c"))}</li><li>${esc(t("k6d"))}</li></ul>
+    <div class="waitbox">${esc(t("k6pre"))}</div>`;
+    h+= !S.ask ? `<button class="primary" data-a="k6ask">${esc(t("k6b1"))} ${tag()}</button><button class="secondary" data-a="go" data-v="k1">${esc(t("k6keep"))}</button>`
+               : `<p class="warn" role="alert">${esc(t("k6ask",{k}))}</p><button class="primary" data-a="k6yes">${esc(t("k6yes"))} ${tag()}</button><button class="secondary" data-a="go" data-v="k1">${esc(t("k6keep"))}</button>`;
+    h+=failBox(t("k6f"))+foot(1)+quiet(t("k6q"),t("k6dd"));
+  } else {
+    h=`<h1>${esc(t("k7h"))}</h1><p>${esc(t("k7p"))}</p><ul class="plain">${t("k7places").map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`+failBox(t("k7f"))+foot(1)+quiet(t("k7q"),t("k7d"));
+  }
+  $("#card").innerHTML=h;
+}
+function go(v){ S.view=v; S.sub=0; S.fail=-1; S.ask=false; if(v!=="k6") S.pick=(v==="k5"?S.pick:-1); render(); const h=$("#card h1"); if(h){h.tabIndex=-1; h.focus();} }
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-a]"); if(!b) return; const a=b.dataset.a;
+  if(a==="go") go(b.dataset.v);
+  else if(a==="home") go("k1");
+  else if(a==="wrong"){ S.fail=S.fail+1; render(); const f=$(".fail button"); if(f) f.focus(); }
+  else if(a==="clearfail"){ S.fail=-1; render(); }
+  else if(a==="k2make"||a==="k3allow"||a==="k4try"){ S.sub=1; S.fail=-1; render(); }
+  else if(a==="k3no"){ S.sub=2; render(); }
+  else if(a==="pick"){ S.pick=+b.dataset.v; S.fail=-1; render(); }
+  else if(a==="k5next"){ if(S.pick<0){ S.fail=0; render(); } else go("k6"); }
+  else if(a==="k6ask"){ S.ask=true; render(); }
+  else if(a==="k6yes"){ S.view="k7"; S.practiced=true; S.fail=-1; S.ask=false; render(); }
+});
+S.lang = TET.lang(); TET.onChange(function(l){ if (S.lang !== l){ S.lang = l; render(); } });
+$("#theme").addEventListener("click",()=>{ const r=document.documentElement, dark=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches; r.dataset.theme=dark?"light":"dark"; });
+(function(){ var s0 = TET.session.get(); if (!s0){ document.querySelector("main").hidden = true; document.querySelector("p.foot").hidden = true; document.getElementById("tgate").hidden = false; TET.apply(); return; }
+  render(); })();
+</script>
+</body>
+</html>

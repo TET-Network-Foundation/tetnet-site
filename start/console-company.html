@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Company console · TET</title>
+<style>
+:root{
+  --desk:#F0F2F5;--paper:#FFFFFF;--ink:#15181C;--muted:#56606E;--rule:#DADEE4;--rule-strong:#B8BFC9;
+  --accent:#1B3FA8;--on-accent:#FFFFFF;--ok:#1C7A44;--bad:#B3261E;--wait:#855800;--edit:#EEF2FB;
+  --sans:system-ui,-apple-system,"Segoe UI","Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --desk:#0D1013;--paper:#161A20;--ink:#E8EBF0;--muted:#A9B2BF;--rule:#2A3039;--rule-strong:#3D4652;
+  --accent:#9DB7FF;--on-accent:#0D1013;--ok:#62D391;--bad:#FF8E80;--wait:#EBBB5C;--edit:#1B2331;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --desk:#0D1013;--paper:#161A20;--ink:#E8EBF0;--muted:#A9B2BF;--rule:#2A3039;--rule-strong:#3D4652;
+  --accent:#9DB7FF;--on-accent:#0D1013;--ok:#62D391;--bad:#FF8E80;--wait:#EBBB5C;--edit:#1B2331;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--desk);color:var(--ink);font:16px/1.55 var(--sans);min-height:100vh;display:flex;flex-direction:column}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+button,select,input,summary{font:inherit;color:inherit}
+.top{display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid var(--rule);background:var(--paper)}
+.brand{font-weight:600;margin-right:auto}
+.chip{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:14px;min-height:44px;padding:0 10px;border:1px solid var(--rule);border-radius:8px;background:transparent;cursor:pointer}
+.chip[hidden]{display:none}
+.tbtn{min-height:44px;min-width:44px;padding:0 10px;border:1px solid var(--rule);border-radius:8px;background:transparent;cursor:pointer}
+.wrap{flex:1;width:100%;max-width:1040px;margin:0 auto;padding:16px 12px 8px;display:grid;gap:16px}
+.steps{list-style:none;margin:0;padding:0;display:flex;gap:6px}
+.steps li{flex:1;height:6px;border-radius:3px;background:var(--rule)}
+.steps li.on{background:var(--accent)}
+.steps li span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.steps-long{display:none}
+.card{background:var(--paper);border:1px solid var(--rule);border-radius:12px;padding:20px 16px}
+.kicker{color:var(--muted);font-size:14px;margin:0 0 4px}
+h1{font-size:24px;line-height:1.3;margin:0 0 8px}
+p{margin:0 0 12px}
+.primary{display:block;width:100%;min-height:48px;padding:0 18px;border:0;border-radius:10px;background:var(--accent);color:var(--on-accent);font-weight:600;cursor:pointer;margin:16px 0 8px}
+.secondary{min-height:44px;padding:0 14px;border:1px solid var(--rule-strong);border-radius:10px;background:transparent;cursor:pointer}
+.link{min-height:44px;padding:0 4px;border:0;background:transparent;color:var(--accent);text-decoration:underline;cursor:pointer}
+.quiet{color:var(--muted);font-size:14px;margin-top:16px;border-top:1px solid var(--rule);padding-top:10px}
+.quiet details summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--accent);list-style:none}
+.quiet details summary::-webkit-details-marker{display:none}
+.quiet details summary::before{content:"›";display:inline-block;width:1em;transition:transform .15s}
+.quiet details[open] summary::before{transform:rotate(90deg)}
+.quiet .seal{display:inline-block;width:10px;height:10px;border-radius:2px;background:currentColor;opacity:.6;margin-right:6px;vertical-align:0}
+.mono{font-family:var(--mono)}
+.idline{display:flex;align-items:center;gap:12px;padding:12px;border-radius:10px;background:var(--edit);margin:12px 0}
+.idline .mono{font-size:20px;letter-spacing:.04em}
+label{display:block;font-weight:600;margin:12px 0 4px}
+input[type=text],select{width:100%;min-height:48px;padding:0 12px;border:1px solid var(--rule-strong);border-radius:10px;background:var(--paper)}
+input.code{font-family:var(--mono);font-size:22px;letter-spacing:.3em;text-transform:uppercase}
+.device{border:2px dashed var(--rule-strong);border-radius:12px;padding:12px;text-align:center;margin:8px 0}
+.device .mono{font-size:28px;letter-spacing:.25em}
+.fail{border-left:4px solid var(--bad);background:var(--edit);padding:10px 12px;border-radius:8px;margin:12px 0}
+.fail p{margin:0 0 8px}
+.okbox{border-left:4px solid var(--ok);background:var(--edit);padding:10px 12px;border-radius:8px;margin:12px 0}
+.waitbox{border-left:4px solid var(--wait);background:var(--edit);padding:10px 12px;border-radius:8px;margin:12px 0}
+ol.log{font-family:var(--mono);font-size:13px;line-height:1.6;background:var(--desk);border-radius:8px;padding:8px 12px;margin:8px 0;max-height:180px;overflow:auto;list-style:none}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tag{display:inline-block;font-size:12px;border:1px solid var(--wait);color:var(--wait);border-radius:999px;padding:0 8px;margin-left:6px}
+.warn{font-size:14px;color:var(--ink);background:var(--edit);border-radius:8px;padding:8px 10px;margin:8px 0 0}
+.foot{text-align:center;color:var(--muted);font-size:13px;padding:8px 12px 16px}
+[hidden]{display:none!important}
+.card:has(.fail) .primary,.card:has(.fail) .okbox{display:none}
+@media (min-width:900px){
+  .wrap{grid-template-columns:240px 1fr;align-items:start;padding-top:28px}
+  .steps{display:none}
+  .steps-long{display:block;list-style:none;margin:0;padding:0}
+  .steps-long li{min-height:44px;display:flex;align-items:center;gap:10px;color:var(--muted);padding:0 8px;border-radius:8px}
+  .steps-long li b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;border:1px solid var(--rule-strong);font-weight:500;font-size:13px}
+  .steps-long li.on{color:var(--ink);background:var(--paper);font-weight:600}
+  .steps-long li.on b{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+  .steps-long li.done b{border-color:var(--ok);color:var(--ok)}
+  .card{padding:32px 36px;max-width:620px}
+  .primary{width:auto;display:inline-block}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.tgate{max-width:520px;margin:32px auto;padding:22px;background:var(--paper);border:1px solid var(--rule);border-radius:12px}
+.tgate h1{margin:0 0 6px}
+.tgate p{color:var(--muted)}
+a.primary{display:flex;align-items:center;justify-content:center;text-decoration:none}
+a.tbtn,a.brand{display:inline-flex;align-items:center;text-decoration:none;color:inherit;min-height:44px}
+.top{flex-wrap:wrap}
+#backlink,.chip{white-space:nowrap}
+@media (max-width:480px){a.brand{display:none}#backlink{margin-right:auto}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="tbtn" id="backlink" href="choose.html" data-k="mk_back">Where to?</a>
+  <a class="brand" href="index.html" style="margin-left:6px">TET</a>
+  <button class="chip" id="keychip" hidden aria-label="Your key"><span id="chipmark"></span><span id="chipid"></span></button>
+  <button class="tbtn" id="lang" aria-label="Language">日本語</button>
+  <button class="tbtn" id="theme" aria-label="Light or dark">◐</button>
+</header>
+
+<div class="tgate" id="tgate" hidden><h1 data-k="g_h">Sign in to open this</h1><p data-k="g_p">This place opens after you sign in with your TET key.</p><a class="primary" href="signin.html" data-k="nav_signin">Sign in</a></div>
+<main class="wrap"><p class="picnote" style="margin:0 0 14px;padding:10px 12px;border:1px dashed currentColor;border-radius:8px;font-size:14px;line-height:1.5"><span data-k="mk_pic">A picture of the flow, not the console itself. This page keeps no key, signs nothing and checks nothing. Sentences about a key that stays on your computer describe the real console, which is in review.</span></p>
+  <nav aria-label="Steps">
+    <ol class="steps" id="bar"></ol>
+    <ol class="steps-long" id="side"></ol>
+  </nav>
+  <section class="card" id="card" aria-live="polite"></section>
+</main>
+
+<p class="foot" data-t="mock"></p>
+
+<script src="tet-words.js"></script>
+<script src="tet.js"></script>
+<script>
+"use strict";
+/* Everything below is made-up data. Nothing is signed, sent or stored. */
+const T = {
+en:{mock:"Mock-up, nothing is signed here. A reload starts over. The real console never makes a second key over the first: a second start uses the key that is there.",
+ steps:["Your key","Add a machine","Give a job","See the record","Hand it over"],
+ stepOf:"Step {n} of 5", planned:"planned", s1warn:"Anyone who copies this file can sign as you. Do not copy it or send it to anyone.", details:"Details", back:"Back", next:"Next", wrong:"Show a problem (mock-up only)",
+ s1h:"Make your key", s1p:"No account and no password. Your key is made and kept on this computer. The console knows your key, not your name. You use it to sign: to say “I approve this”.",
+ s1b:"Make my key", s1done:"In the real console this is your key, and it stays on your computer. This picture keeps no key: it shows only the public id you signed in with.", s1save:"Save a backup (planned)", s1saved:"A backup is planned, not built yet. Today, if this computer is lost, this key is lost too and cannot be made again.",
+ s1q:"Your key stays on this computer. The screen shows only its id.",
+ s1d:"The key is a file that only your user on this computer can read (mode 0600). The console prototype keeps it this way; the public code still reads the key from a setting. Nothing leaves this computer unless you send it. Planned: Save a backup and Check my backup. Anyone who copies the file can sign as you. Technical: two key pairs (Ed25519 and ML-DSA-44); the short id is a display form, still to be fixed.",
+ s1f:[["Could not save your key here.","Choose another folder"],["This computer already has your key 7f3a 91c2.","Use this key"],["Your key file can be read by other users of this computer.","Fix it"]],
+ s2h:"Add a machine", s2p:"Turn the robot on. Look at its screen and type the code you see there.", s2dev:"The robot’s screen (pretend)", s2pre:"Practice: adding a machine here is planned, not connected yet. This shows how it will work.",
+ s2l:"Code", s2b:"Add machine", s2done:"Practice: Dock robot 2 would be added. Its key:",
+ s2q:"Each robot has its own key. Matching the code to check it is the robot in front of you is planned.",
+ s2d:"Planned: showing and checking the code, and the machine answering a fresh challenge with its key. Today a machine can make its own key; your approval is not stored anywhere yet. An approval signed by your key is planned and waits for review.",
+ s2f:[["That code does not match this machine.","Type it again"],["No machine answered. Is it on and on this network?","Try again"],["This machine is already yours (Dock robot 2).","Open it"]],
+ s3h:"Give a job", s3p:"What should Dock robot 2 do?", s3job:"Job", s3with:"Customer (signs it too)", s3pre:"Practice: giving a job here is planned, not connected yet.",
+ jobs:["Unload bay 3","Inspect dock door","Move pallets to zone B"], parties:["Harbour Logistics","North Pier Storage"],
+ s3b:"Sign and send", s3wait:"Practice: waiting for {p} to sign.", s3ok:"Practice: {p} signed. When this is built, the job then goes to Dock robot 2.",
+ s3q:"When this is built, you and your customer both sign the job (planned).",
+ s3d:"One record, signed by your key and theirs (a prototype format, under outside review). The record does not show when it was signed. Sending a job to a machine on another computer is planned.",
+ s3f:[["{p} has not signed yet.","Send a reminder"],["Dock robot 2 is offline. The job waits until it is back.","Keep waiting"],["This is not the key you have for {p}.","Stop"]],
+ s4h:"See the record", s4p:"Practice record, made-up data: {j} — Done. 214 lines.", s4b:"Check this record", s4ok:"Practice: not changed since it was signed. Signed by key {id}. Showing which machine a key belongs to is planned. This does not show that the work was done.",
+ s4q:"Signed, not encrypted: anyone you give it to can read it.",
+ s4d:"Each part of the log is signed. Times are the machine’s own clock. A check shows which key signed, not who held it. Today the machine notebook checks against a pin file kept outside; the hand-over kit uses keys inside its folder. Checking against the keys you added in this console is planned.",
+ s4f:[["One part of the log (around 08:31) does not match its signature.","Show that part"],["Part of this record was signed by a key you did not add. (Planned: needs the keys you added.)","Show which part"],["The record is shorter than expected. Part may be missing.","Ask the machine again (planned)"]],
+ s5h:"Hand it over", s5p:"Give {p} one folder with the record and its signatures.", s5b:"Make the hand-over folder", s5pre:"Practice: making the hand-over folder here is planned, not connected yet.",
+ s5ok:"Practice: the folder “harbour-bay3” would be saved in your records folder. Send it the way you send any file. Anyone who has it can read it.", s5again:"Start again",
+ s5q:"They can check its signatures on their own computer. It does not yet show who made the folder. Today that needs a command-line tool; a simple checker is planned.",
+ s5d:"The folder holds the record, the log and both signatures. They check it with a checking tool (a command-line prototype today). Today the keys to check against travel inside the folder, so it does not yet show who made it.",
+ s5f:[["{p} has not signed the hand-over.","Send it to them to sign"],["This record does not check. Fix that before you hand it over.","Open the record"],["The folder is 40 MB. Save it to a drive instead.","Save to a drive"]],
+ keyword:"Your key", keypage:"Your key: {id}. Made today, on this computer. The key itself is never shown."
+},
+ja:{mock:"見本です。ここでは何も署名されません。再読み込みで最初に戻ります。本物のコンソールは、最初の鍵の上に2つ目を作りません。2回目の起動では、そこにある鍵を使います。",
+ steps:["あなたの鍵","機械を追加","仕事を渡す","記録を見る","引き渡す"],
+ stepOf:"ステップ {n}/5", planned:"設計中", s1warn:"このファイルを写した人は、あなたとして署名できます。写したり、人に送ったりしないでください。", details:"くわしく", back:"戻る", next:"次へ", wrong:"問題の例を見る(見本だけ)",
+ s1h:"鍵を作る", s1p:"アカウントもパスワードもいりません。鍵はこのパソコンで作られ、ここに置かれます。コンソールが知るのは鍵で、名前ではありません。この鍵で署名します。署名は「これを承認します」という印です。",
+ s1b:"鍵を作る", s1done:"本物のコンソールでは、これがあなたの鍵で、あなたのパソコンに残ります。この絵は鍵を持ちません。見えているのは、サインインした公開の番号だけです。", s1save:"控えを保存(設計中)", s1saved:"控えは設計中で、まだできていません。今は、このパソコンをなくすと、この鍵もなくなり、作り直せません。",
+ s1q:"鍵はこのパソコンに残ります。画面に出るのは番号だけです。",
+ s1d:"鍵は、このパソコンのあなたのユーザーだけが読めるファイルです(モード 0600)。コンソールの試作はこの形で置きます。公開中のコードは、まだ設定から鍵を読みます。あなたが送らない限り、何もこのパソコンから出ません。設計中: 控えの保存と確認。ファイルを写した人は、あなたとして署名できます。技術: 鍵の組は2つ(Ed25519 と ML-DSA-44)。短い番号は表示用で、形はまだ決めていません。",
+ s1f:[["ここには鍵を保存できませんでした。","別のフォルダを選ぶ"],["このパソコンには、あなたの鍵 7f3a 91c2 がもうあります。","この鍵を使う"],["鍵のファイルを、このパソコンの他の利用者が読めます。","直す"]],
+ s2h:"機械を追加", s2p:"ロボットの電源を入れ、その画面に出るコードを入力してください。", s2dev:"ロボットの画面(見本)", s2pre:"練習: ここでの機械の追加は設計中で、まだつながっていません。動き方を見せています。",
+ s2l:"コード", s2b:"機械を追加", s2done:"練習: ドックロボット2が追加されます。鍵:",
+ s2q:"ロボットにはそれぞれの鍵があります。コードで目の前のロボットだと確かめるのは設計中です。",
+ s2d:"設計中: コードの表示と確認、そして機械が新しい問いに自分の鍵で答えること。今は、機械が自分の鍵を作るところまであります。承認はまだどこにも残りません。あなたの鍵で署名する承認は設計中で、レビュー待ちです。",
+ s2f:[["このコードは、この機械と合いません。","もう一度入力"],["機械が応答しません。電源と、同じネットワークかを確かめてください。","もう一度"],["この機械はもう追加されています(ドックロボット2)。","開く"]],
+ s3h:"仕事を渡す", s3p:"ドックロボット2に何をさせますか?", s3job:"仕事", s3with:"お客さま(お客さまも署名します)", s3pre:"練習: ここで仕事を渡すのは設計中で、まだつながっていません。",
+ jobs:["3番ベイの荷下ろし","ドックの扉の点検","パレットをBエリアへ移す"], parties:["ハーバー物流","北桟橋倉庫"],
+ s3b:"署名して送る", s3wait:"練習: {p}の署名を待っています。", s3ok:"練習: {p}が署名しました。できあがると、その後に仕事がドックロボット2に届きます。",
+ s3q:"できあがると、この仕事にはあなたとお客さまの両方が署名します(設計中)。",
+ s3d:"1つの記録に、あなたの鍵と相手の鍵が署名します(試作の形式で、外部のレビュー中)。記録には、いつ署名したかは出ません。別のパソコンにある機械へ仕事を送るのは設計中です。",
+ s3f:[["{p}はまだ署名していません。","もう一度知らせる"],["ドックロボット2はオフラインです。戻るまで仕事は待ちます。","このまま待つ"],["これは、あなたが持っている{p}の鍵ではありません。","中止"]],
+ s4h:"記録を見る", s4p:"練習用の記録(作り例): {j} — 完了。214行。", s4b:"この記録を確かめる", s4ok:"練習: 署名されてから変わっていません。鍵 {id} の署名です。鍵がどの機械のものかを示すのは設計中です。仕事が本当に行われたことまでは示しません。",
+ s4q:"署名はしてありますが、暗号化はしていません。渡した相手は読むことができます。",
+ s4d:"ログは区切りごとに署名されます。時刻は機械の時計です。確認で分かるのはどの鍵が署名したかで、誰が持っていたかではありません。今は、機械のノートは外に置いたピンのファイルで確かめ、引き渡しキットはフォルダの中の鍵を使います。このコンソールで追加した鍵で確かめる形は設計中です。",
+ s4f:[["ログの一部(08:31ごろ)が、署名と合いません。","その部分を見る"],["この記録の一部は、追加していない鍵で署名されています。(設計中: 追加した鍵が必要です)","どの部分か見る"],["記録が思ったより短く、一部が欠けているかもしれません。","機械にもう一度たずねる(設計中)"]],
+ s5h:"引き渡す", s5p:"{p}に、記録とその署名が入ったフォルダを1つ渡します。", s5b:"引き渡しフォルダを作る", s5pre:"練習: ここでの引き渡しフォルダ作りは設計中で、まだつながっていません。",
+ s5ok:"練習: 引き渡しフォルダ「harbour-bay3」が記録のフォルダに保存されます。ふだんファイルを送るのと同じように送ってください。持っている人はだれでも読めます。", s5again:"最初から",
+ s5q:"相手は自分のパソコンで署名を確かめられます。誰がフォルダを作ったかは、まだ示せません。今はコマンドの道具が必要で、かんたんな確認画面は設計中です。",
+ s5d:"フォルダには記録、ログ、両方の署名が入っています。相手は確認ツール(今はコマンドの試作)で確かめます。今は確認に使う鍵もフォルダの中にあるので、誰が作ったかはまだ示せません。",
+ s5f:[["{p}は引き渡しにまだ署名していません。","署名を頼む"],["この記録は確認が通りません。引き渡す前に直してください。","記録を開く"],["フォルダは 40 MB です。ドライブに保存してください。","ドライブに保存"]],
+ keyword:"あなたの鍵", keypage:"あなたの鍵: {id}。今日、このパソコンで作りました。鍵そのものは表示しません。"
+}};
+const S = {lang:"en", step:0, key:null, backup:false, machine:false, job:0, party:0, sent:0, checked:false, file:false, fail:-1};
+const MY_ID="7f3a 91c2", ROBOT_ID="c41e 08ab", CODE="K7Q4M2";
+const $ = s => document.querySelector(s);
+const t = (k, v={}) => { let x = T[S.lang][k]; return typeof x === "string" ? x.replace(/\{(\w+)\}/g,(_,n)=>v[n]??"") : x; };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const P = () => T[S.lang].parties[S.party], J = () => T[S.lang].jobs[S.job];
+
+/* drawn mark: 5x5 mirrored pattern from the id (looks only; the id is the check) */
+function mark(id, size=28){
+  let h=2166136261; for (const c of id) { h ^= c.charCodeAt(0); h = Math.imul(h,16777619)>>>0; }
+  const hue = h % 360; let cells="";
+  for (let y=0;y<5;y++) for (let x=0;x<3;x++){ const bit=(h>>((y*3+x)%31))&1; if(bit){
+    cells+=`<rect x="${x}" y="${y}" width="1" height="1"/>`; if(x<2) cells+=`<rect x="${4-x}" y="${y}" width="1" height="1"/>`; } }
+  return `<svg width="${size}" height="${size}" viewBox="-0.5 -0.5 6 6" aria-hidden="true" style="border-radius:4px;background:var(--edit)"><g fill="hsl(${hue} 55% 48%)">${cells}</g></svg>`;
+}
+
+function quiet(q, d){ return `<div class="quiet"><span class="seal" aria-hidden="true"></span>${esc(q)}
+  <details><summary>${esc(t("details"))}</summary><p>${esc(d)}</p></details></div>`; }
+function failBox(list){
+  if (S.fail < 0) return "";
+  const [msg, act] = list[S.fail];
+  return `<div class="fail" role="alert"><p>${esc(msg.replace("{p}",P()))}</p><button class="secondary" data-a="clearfail">${esc(act.replace("{p}",P()))}</button></div>`;
+}
+function nav(canNext){
+  return `<div class="row" style="margin-top:8px">${S.step>0?`<button class="secondary" data-a="back">${esc(t("back"))}</button>`:""}
+  <button class="link" data-a="wrong">${esc(t("wrong"))}</button></div>`;
+}
+
+function render(){
+  document.documentElement.lang = S.lang;
+  document.querySelectorAll("[data-t]").forEach(e => e.textContent = t(e.dataset.t));
+  $("#lang").textContent = S.lang === "en" ? "日本語" : "English";
+  $("#bar").innerHTML = t("steps").map((s,i)=>`<li class="${i<=S.step?"on":""}"><span>${esc(s)}</span></li>`).join("");
+  $("#side").innerHTML = t("steps").map((s,i)=>`<li class="${i===S.step?"on":i<S.step?"done":""}" ${i===S.step?'aria-current="step"':""}><b>${i<S.step?"✓":i+1}</b>${esc(s)}</li>`).join("");
+  if (S.key){ $("#keychip").hidden=false; $("#chipmark").innerHTML=mark(S.key,22); $("#chipid").textContent=S.key; }
+  const k = `<p class="kicker">${esc(t("stepOf",{n:S.step+1}))}</p>`;
+  let h = "";
+  if (S.step===0){
+    h = k+`<h1>${esc(t("s1h"))}</h1><p>${esc(t("s1p"))}</p>`;
+    if (!S.key) h += `<button class="primary" data-a="makekey">${esc(t("s1b"))}</button>`;
+    else {
+      h += `<div class="idline">${mark(S.key,44)}<span class="mono">${esc(S.key)}</span></div><p>${esc(t("s1done"))}</p>`;
+      h += `<p class="warn">${esc(t("s1warn"))}</p>` + (S.backup ? `<div class="waitbox">${esc(t("s1saved"))}</div>` : "")
+         + `<button class="primary" data-a="next">${esc(t("next"))}</button>`
+         + (S.backup ? "" : `<button class="secondary" data-a="backup">${esc(t("s1save"))}</button>`);
+    }
+    h += failBox(t("s1f")) + nav() + quiet(t("s1q"), t("s1d"));
+  } else if (S.step===1){
+    h = k+`<h1>${esc(t("s2h"))}</h1><p>${esc(t("s2p"))}</p>`;
+    if (!S.machine){
+      h += `<div class="waitbox">${esc(t("s2pre"))}</div><div class="device"><div class="kicker">${esc(t("s2dev"))}</div><div class="mono">${CODE}</div></div>
+      <label for="code">${esc(t("s2l"))}</label><input id="code" class="code" type="text" maxlength="6" autocomplete="off" spellcheck="false" inputmode="text">
+      <button class="primary" data-a="pair">${esc(t("s2b"))}</button>`;
+    } else h += `<div class="okbox">${esc(t("s2done"))} <span class="mono">${ROBOT_ID}</span> ${mark(ROBOT_ID,22)}</div><button class="primary" data-a="next">${esc(t("next"))}</button>`;
+    h += failBox(t("s2f")) + nav() + quiet(t("s2q"), t("s2d"));
+  } else if (S.step===2){
+    h = k+`<h1>${esc(t("s3h"))}</h1><p>${esc(t("s3p"))}</p>`;
+    if (S.sent===0){
+      h += `<div class="waitbox">${esc(t("s3pre"))}</div><label for="job">${esc(t("s3job"))}</label><select id="job">${t("jobs").map((j,i)=>`<option value="${i}" ${i===S.job?"selected":""}>${esc(j)}</option>`).join("")}</select>
+      <label for="with">${esc(t("s3with"))}</label><select id="with">${t("parties").map((p,i)=>`<option value="${i}" ${i===S.party?"selected":""}>${esc(p)}</option>`).join("")}</select>
+      <button class="primary" data-a="send">${esc(t("s3b"))}</button>`;
+    } else if (S.sent===1) h += `<div class="waitbox">${esc(t("s3wait",{p:P()}))}</div>`;
+    else h += `<div class="okbox">${esc(t("s3ok",{p:P()}))}</div><button class="primary" data-a="next">${esc(t("next"))}</button>`;
+    h += failBox(t("s3f")) + nav() + quiet(t("s3q"), t("s3d"));
+  } else if (S.step===3){
+    h = k+`<h1>${esc(t("s4h"))}</h1><p>${esc(t("s4p",{j:J()}))}</p>
+    <ol class="log" start="1" aria-label="Log"><li>08:02 start · bay 3</li><li>08:02 door open</li><li>08:04 pallet 1 lifted</li><li>08:07 pallet 1 down · zone A</li><li>08:09 pallet 2 lifted</li><li>…</li><li>09:41 done · 18 pallets</li></ol>`;
+    h += S.checked ? `<div class="okbox">${esc(t("s4ok",{id:ROBOT_ID}))}</div><button class="primary" data-a="next">${esc(t("next"))}</button>`
+                   : `<button class="primary" data-a="check">${esc(t("s4b"))}</button>`;
+    h += failBox(t("s4f")) + nav() + quiet(t("s4q"), t("s4d"));
+  } else {
+    h = k+`<h1>${esc(t("s5h"))}</h1><p>${esc(t("s5p",{p:P()}))}</p>`;
+    h += S.file ? `<div class="okbox">${esc(t("s5ok"))}</div><button class="primary" data-a="restart">${esc(t("s5again"))}</button>`
+                : `<div class="waitbox">${esc(t("s5pre"))}</div><button class="primary" data-a="hand">${esc(t("s5b"))}</button>`;
+    h += failBox(t("s5f")) + nav() + quiet(t("s5q"), t("s5d"));
+  }
+  $("#card").innerHTML = h;
+}
+function go(step){ S.step=step; S.fail=-1; render(); const h=$("#card h1"); if(h){h.tabIndex=-1;h.focus();} }
+
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-a]"); if (!b) return;
+  const a = b.dataset.a;
+  if (a==="makekey"){ S.key=MY_ID; S.fail=-1; render(); }
+  else if (a==="backup"){ S.backup=true; render(); }
+  else if (a==="next") go(S.step+1);
+  else if (a==="back") go(S.step-1);
+  else if (a==="wrong"){ S.fail=(S.fail+1)%3; render(); const f=$(".fail button"); if(f) f.focus(); }
+  else if (a==="clearfail"){ S.fail=-1; render(); }
+  else if (a==="pair"){ const v=($("#code").value||"").toUpperCase().replace(/\s/g,"");
+    if (v===CODE){ S.machine=true; S.fail=-1; } else S.fail=0; render(); if(S.fail===0) $("#code").focus(); }
+  else if (a==="send"){ S.job=+$("#job").value; S.party=+$("#with").value; S.sent=1; S.fail=-1; render();
+    setTimeout(()=>{ if(S.step===2&&S.sent===1){ S.sent=2; render(); } }, 1400); }
+  else if (a==="check"){ S.checked=true; S.fail=-1; render(); }
+  else if (a==="hand"){ S.file=true; S.fail=-1; render(); }
+  else if (a==="restart"){ Object.assign(S,{step:0,key:null,backup:false,machine:false,sent:0,checked:false,file:false,fail:-1}); var s0=TET.session.get(); if(s0){ S.key=s0.kid; go(1); } else { $("#keychip").hidden=true; go(0); } }
+});
+document.addEventListener("change", e => { if(e.target.id==="job") S.job=+e.target.value; if(e.target.id==="with") S.party=+e.target.value; });
+S.lang = TET.lang(); TET.onChange(function(l){ if (S.lang !== l){ S.lang = l; render(); } });
+$("#theme").addEventListener("click", ()=>{ const r=document.documentElement, dark = r.dataset.theme ? r.dataset.theme==="dark" : matchMedia("(prefers-color-scheme: dark)").matches; r.dataset.theme = dark?"light":"dark"; });
+$("#keychip").addEventListener("click", ()=>{ const c=$("#card"), o=c.querySelector(".keybox"); if(o){o.remove();return;} c.insertAdjacentHTML("afterbegin", `<div class="idline keybox" role="status">${mark(S.key,44)}<span>${esc(t("keypage",{id:S.key}))}</span></div>`); });
+(function(){ var s0 = TET.session.get(); if (!s0){ document.querySelector("main").hidden = true; document.querySelector("p.foot").hidden = true; document.getElementById("tgate").hidden = false; TET.apply(); return; }
+  S.key = s0.kid; S.step = 1; render(); })();
+</script>
+</body>
+</html>

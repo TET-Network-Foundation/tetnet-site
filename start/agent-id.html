@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en" data-title-k="b3_t">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Agent ID · TET</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Inter:wght@400;500;600&family=IBM+Plex+Sans+JP:wght@400;500;700&family=Courier+Prime&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tet.css">
+</head>
+<body class="page">
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html" data-k-aria="nav_home"><svg width="26" height="26" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect class="mk-b" x="1.4" y="1.4" width="29.2" height="29.2" rx="7" stroke-width="2.2"/><path class="mk-b" d="M8.5 11.2h15M16 11.2V22" stroke-width="2.4" stroke-linecap="round"/><circle class="mk-r" cx="16" cy="16" r="10.2" stroke-width="1.3" stroke-dasharray="2 3"/></svg>TET</a>
+  <a class="nav keep" href="choose.html" data-in hidden data-k="nav_where">Where to?</a>
+  <button class="tbtn" id="lang" type="button" aria-label="Language / 言語">日本語</button>
+  <span class="keychip" data-in hidden><span class="dot" aria-hidden="true"></span><span data-key></span></span>
+  <a class="btn primary small" href="signin.html" data-out data-k="nav_signin">Sign in</a>
+</div></header>
+<main><div class="wrap">
+<div class="gate" id="gate" hidden><h1 data-k="g_h">Sign in to open this</h1><p data-k="g_p">This place opens after you sign in with your TET key.</p><a class="btn primary" href="signin.html" data-k="nav_signin">Sign in</a></div>
+<div id="content" hidden>
+<div class="hrow"><h1 data-k="b3_t">Agent ID</h1><span class="st rev" data-k="col_rev">In review</span></div><p class="lede" data-k="b3_d">An AI agent gets a key of its own, and a permit that says what it may do and how many times. A second use of a one-use permit is refused.</p><p class="revnote" data-k="b3_rev">Its design is being reviewed by Manu Sheel Gupta, a maintainer of py-libp2p, before it is released.</p><h2 data-k="ag_ex_h">An example</h2><p class="body" data-k="b3_ex">You let your assistant change one booking, once. It shows that one-use permit to the airline’s agent, both sign what was agreed, and the booking moves. Shown again, the same permit is refused in the same log.</p><h2 data-k="ag_now_h">Where it is today</h2><p class="body" data-k="b3_m">The aim is an agent that holds its own key and can show what it may do, and how many times, without being handed a key that can do everything. Today a permit is signed by the same key that uses it. Passing a permit on from an owner is designed and tried in a local simulation, not public, and its cryptography waits for an outside review.</p>
+</div>
+</div></main>
+<script src="tet-words.js"></script>
+<script src="tet.js"></script>
+<script>TET.onChange(function(l, s){ document.getElementById("gate").hidden = !!s; document.getElementById("content").hidden = !s; }); TET.apply();</script>
+</body>
+</html>
