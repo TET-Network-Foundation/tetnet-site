@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TET record v0: download for Mac (prototype)</title>
+<meta name="description" content="One zip for a firm that runs robots or drones: record a job, sign it, let the site countersign it in a browser, and check it offline. Prototype, open source.">
+<style>
+  :root{--sheet:#FBFBF8;--ink:#15181C;--muted:#5C6572;--line:#E8E7E1;--blue:#1B3FA8;--amber:#E2A33B}
+  @media (prefers-color-scheme:dark){:root{--sheet:#14171c;--ink:#E6E9EF;--muted:#B3BAC6;--line:#2a2f38;--blue:#6E8FEA;--amber:#E2A33B}}
+  html{background:var(--sheet)}
+  body{margin:0;color:var(--ink);font:17px/1.6 "IBM Plex Sans",system-ui,sans-serif}
+  main{max-width:42rem;margin:0 auto;padding:2.5rem 16px 4rem}
+  h1{font-size:2rem;line-height:1.2;margin:0 0 .5rem;font-weight:600}
+  h2{font-size:1.15rem;margin:2.2rem 0 .4rem;font-weight:600}
+  p,li{max-width:40rem}
+  .status{display:inline-block;font:400 .85rem "Courier Prime",monospace;border:1px solid var(--amber);padding:.1rem .5rem;border-radius:4px;margin:0 0 1.2rem}
+  a{color:var(--blue)}
+  code,pre{font-family:"Courier Prime",monospace;font-size:.92rem}
+  pre{background:transparent;border:1px solid var(--line);border-radius:6px;padding:.8rem 1rem;overflow-x:auto}
+  .file{border:1px solid var(--line);border-radius:6px;padding:1rem}
+  .hash{word-break:break-all}
+  .muted{color:var(--muted)}
+</style>
+</head>
+<body>
+<main>
+<p class="status">Prototype &middot; open source &middot; not used at a real site yet</p>
+<h1>TET record v0 for Mac</h1>
+<p>One zip for a firm that runs robots or drones. You run one command with three verbs: <code>start</code>, <code>record</code>, <code>check</code>. The site's contact then countersigns the job record on a page in a browser, offline. Either side can check the finished record, also offline. Keys and records stay on your computer. TET stores nothing.</p>
+
+<h2>The file</h2>
+<div class="file">
+<p><a href="tet-record-v0-macos-arm64.zip"><strong>tet-record-v0-macos-arm64.zip</strong></a><br>
+<span class="muted">2,841,303 bytes &middot; Mac with Apple silicon</span></p>
+<p>SHA-256:<br><code class="hash">090e214f2713dcf80fc7588cafbc632cbbf666bd2bd1ee1dc994d3fc1fa7c6ec</code></p>
+</div>
+<p>Check that your download is the same file. In Terminal, in the folder that holds the zip:</p>
+<pre>shasum -a 256 tet-record-v0-macos-arm64.zip</pre>
+<p>The line it prints must match the one above. If it does not, delete the file and download it again. The same line is in <a href="SHA256SUMS">SHA256SUMS</a>.</p>
+
+<h2>Where to start</h2>
+<p>Unzip it, then open <code>START-HERE.md</code> and type the commands in the order it gives. When you start it on a new Mac, macOS may hold the bundled <code>tet-cli</code> program because it is not signed by Apple. The file <code>FIRST-RUN-ON-A-MAC.md</code> in the zip says what to click.</p>
+
+<h2>What it does not do yet</h2>
+<ul>
+<li>It runs on a Mac with Apple silicon only. Windows is planned.</li>
+<li>The record is not yet anchored in a block. That part is planned.</li>
+<li>A check says what the record shows and what it does not show. It does not show that the work was done well.</li>
+<li>This is a prototype built in Switzerland. It has not been used at a real site yet.</li>
+</ul>
+
+<h2>Source and licence</h2>
+<p>The code is open source under Apache-2.0 or MIT, at your choice (both licence files are in the zip). The source is in <a href="https://github.com/TET-Network-Foundation/TET-OS">TET-OS</a>, under <code>prep/demos/product-folder-v0</code>.</p>
+
+<h2>If you get stuck</h2>
+<p>Tell us where. Write to <a href="mailto:steve@tetnet.org">steve@tetnet.org</a>; we will help you through it. There is no cost and no obligation, and you can say stop at any time.</p>
+<p class="muted"><a href="../">tetnet.org</a></p>
+</main>
+</body>
+</html>
